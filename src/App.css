@@ -1,0 +1,273 @@
+/* ===== Theme tokens */
+:root{
+  --space-1:.5rem; --space-2:1rem; --space-3:1.5rem; --space-4:2rem;
+  --radius:16px;
+  --bg:#0b0f12; --card:#111518; --text:#e9eef3; --muted:#9aa4af; --line:#23272b;
+}
+
+/* ===== Base */
+*{ box-sizing: border-box }
+html, body, #root { height: 100% }
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+}
+h1{ margin:0; font-size:clamp(1.1rem, 2vw + .6rem, 1.6rem) }
+
+/* ===== Layout */
+.app{}
+.container{ width:min(100%, 1100px); margin-inline:auto; padding-inline: var(--space-2) }
+.header{ padding-top: var(--space-2); }
+.page{ display:grid; gap: var(--space-3); padding-block: var(--space-2) }
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding: var(--space-2);
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+/* Main area: on mobile it's a single column; on desktop it becomes 2 columns */
+.layout-2{
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 1024px){
+  .layout-2{
+    grid-template-columns: 3fr 2fr; /* list : chart */
+    align-items: start;
+  }
+}
+
+/* Chart container: gives Recharts (or any chart) a size to fill */
+.chart-card{
+  height: 380px;              /* mobile / default */
+  display:flex;
+  flex-direction: column;
+}
+.chart-card > *{
+  min-height:0;               /* fix overflow in flex containers */
+  flex:1;                     /* let child chart fill */
+}
+@media (min-width: 768px){
+  .chart-card{ height: 460px; }
+}
+
+/* ===== Optional: table styling (works even if you don't add the mobile stacking class) */
+.table, table{
+  width:100%;
+  border-collapse: collapse;
+}
+.table th, .table td, table th, table td{
+  padding:.75rem;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+}
+.table th, table th{ color:var(--muted); font-weight:600 }
+
+/* ===== Optional: turn a table into mobile cards if you add `table--stackOnMobile` */
+
+/*media query, tailwind css, row columns flexbox  */
+@media (max-width: 640px){
+  .table--stackOnMobile thead{ display:none; }
+  .table--stackOnMobile tr{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:.5rem 1rem;
+    padding: var(--space-2);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    margin-block: .75rem;
+    background: var(--card);
+  }
+  .table--stackOnMobile td{
+    display:grid;
+    grid-template-columns: 9ch 1fr; /* label + value */
+    gap:.25rem .5rem;
+  }
+  .table--stackOnMobile td::before{
+    content: attr(data-label);
+    color: var(--muted);
+  }
+}
+
+/* ===== Utilities */
+.text-muted{ color: var(--muted) }
+.text-pos{ color:#35c46a } 
+.text-neg{ color:#e05757 }
+img,svg{ max-width:100%; height:auto }
+button{
+  min-height:44px; padding:.6rem 1rem; border-radius:999px; border:1px solid var(--line);
+  background:#0f1316; color:var(--text); cursor:pointer;
+}
+button:hover{ filter:brightness(1.1) }
+
+/* ===== CoinSearch responsive layout */
+.search {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.search-input input {
+  width: 100%;
+  padding: .7rem .9rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #0b0f12;
+  color: var(--text);
+}
+
+/* Results list */
+.coin-list {
+  display: grid;
+  gap: .5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.coin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .6rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  cursor: pointer;
+}
+
+.coin-item:hover { filter: brightness(1.05); }
+
+.coin-left {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-width: 0;
+}
+
+.coin-img { border-radius: 50%; }
+
+.coin-name {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  min-width: 0;
+}
+.coin-name strong { white-space: nowrap; }
+.coin-name .text-muted { white-space: nowrap; }
+
+.coin-right {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.coin-price { font-variation-settings: "wght" 600; }
+.coin-pct { font-weight: 600; }
+
+/* Better stacking on small screens */
+@media (max-width: 520px) {
+  .coin-item { align-items: flex-start; }
+  .coin-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ===== Modal */
+.modal{
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.5);
+  display: grid; place-items: center;
+  padding: var(--space-2);
+  z-index: 1000;
+}
+.modal-panel{
+  width: min(92vw, 520px);
+  max-height: 85vh;
+  overflow: auto;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.modal-header{
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-2); border-bottom: 1px solid var(--line);
+}
+.modal-title{ margin: 0; font-size: 1.05rem; }
+
+.modal-body{ padding: var(--space-2); }
+.modal-actions{
+  display: flex; justify-content: flex-end; gap: .5rem;
+  padding: var(--space-2); border-top: 1px solid var(--line);
+}
+
+/* Buttons */
+.button{
+  min-height: 40px; padding: .55rem .9rem;
+  border-radius: 10px; border: 1px solid var(--line);
+  background: #0f1316; color: var(--text); cursor: pointer;
+}
+.button:hover{ filter: brightness(1.1); }
+.button:disabled{ opacity: .6; cursor: not-allowed; }
+.button--danger{ background: #b0423e; border-color: #b0423e; }
+.button--danger:hover{ filter: brightness(1.1); }
+.button--ghost{ background: transparent; }
+
+/* Loading + error */
+.modal-loading{
+  display: grid; place-items: center; gap: .75rem; padding: 1rem 0;
+}
+.spinner{
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.2);
+  border-top-color: #fff; animation: spin 1s linear infinite;
+}
+@keyframes spin{ to { transform: rotate(360deg) } }
+.modal-error{ color: #ff7a7a; font-weight: 600; }
+
+/* Coin content */
+.coin-details{
+  text-align: center;
+}
+.coin-details-img{ border-radius: 12px; }
+.coin-details-name{
+  margin: .75rem 0 1rem;
+  font-size: 1.05rem;
+}
+.coin-details-list{
+  list-style: none; padding: 0; margin: 0;
+  line-height: 1.8;
+}
+
+/* Form layout inside modals/cards */
+.form {
+  display: grid;
+  gap: var(--space-2);
+}
+.form label {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.form input {
+  width: 100%;
+  padding: .7rem .9rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #0b0f12;
+  color: var(--text);
+}
+
+
+

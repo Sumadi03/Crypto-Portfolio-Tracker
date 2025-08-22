@@ -1,0 +1,134 @@
+/* ===== Tokens / Theme */
+:root{
+  --space-1:.5rem; --space-2:1rem; --space-3:1.5rem;
+  --radius:16px;
+  --bg:#0b0f12; --card:#111518; --text:#e9eef3; --muted:#9aa4af; --line:#23272b;
+}
+
+/* ===== Base */
+*{ box-sizing:border-box }
+html, body, #root { height: 100% }
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+}
+h1{ margin:0; font-size:clamp(1.1rem, 2vw + .6rem, 1.6rem) }
+h2{ margin:0 0 .5rem; font-size:clamp(1rem, 1.2vw + .6rem, 1.25rem) }
+
+/* ===== Layout helpers */
+.container{ width:min(100%,1100px); margin-inline:auto; padding: var(--space-2) }
+.page{ display:grid; gap:var(--space-3) }
+.card{
+  background:var(--card); border-radius:var(--radius); padding:var(--space-2);
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+/* ===== KPI grid */
+.kpis{ display:grid; gap:var(--space-2); grid-template-columns:1fr 1fr }
+@media (min-width:768px){ .kpis{ grid-template-columns: repeat(4, 1fr) } }
+
+/* ===== Chart area */
+.chart-wrap{ height:320px }
+@media (min-width:768px){ .chart-wrap{ height:380px } }
+.chart-box{
+  height:100%; border:1px dashed var(--line); border-radius:12px;
+  display:grid; place-items:center; color:var(--muted);
+}
+
+/* ===== Holdings: table (desktop) + cards (mobile) */
+.holdings{ width:100%; border-collapse:collapse }
+.holdings th, .holdings td{ padding:.75rem; border-bottom:1px solid var(--line); text-align:left }
+.holdings th{ color:var(--muted); font-weight:600 }
+.mobile-list{ display:none } /* hidden by default */
+
+@media (max-width:640px){
+  .holdings{ display:none }     /* hide table on small screens */
+  .mobile-list{ display:grid; gap:.75rem } /* show cards on small */
+  .mobile-item{
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:var(--space-2); background:var(--card);
+  }
+  .mobile-top{ display:flex; align-items:center; justify-content:space-between; gap:.75rem }
+  .pill{ font-size:.75rem; color:var(--muted) }
+  .kv{ display:grid; grid-template-columns: 9ch 1fr; gap:.25rem .75rem; margin-top:.5rem; font-size:.95rem }
+  .kv .k{ color:var(--muted) }
+}
+
+/* ===== Controls */
+.button{
+  min-height:44px; padding:.6rem 1rem; border-radius:999px; border:1px solid var(--line);
+  background:#0f1316; color:var(--text); cursor:pointer;
+}
+.button:hover{ filter:brightness(1.1) }
+input,select{
+  width:100%; padding:.6rem .8rem; border-radius:12px; border:1px solid var(--line);
+  background:#0b0f12; color:var(--text);
+}
+
+/* ===== Utils */
+.text-muted{ color:var(--muted) }
+.text-pos{ color:#35c46a } .text-neg{ color:#e05757 }
+img,svg{ max-width:100%; height:auto }
+
+/* ===== Main 2-column layout for list + chart */
+.layout-2{
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 1024px){
+  .layout-2{
+    grid-template-columns: 3fr 2fr; /* list : chart */
+    align-items: start;
+  }
+}
+
+/* ===== Chart container so charts auto-resize */
+.chart-card{
+  height: 380px;              /* mobile / default */
+  display: flex;
+  flex-direction: column;
+}
+.chart-card > *{
+  min-height: 0;              /* prevent overflow in flex parents */
+  flex: 1;                    /* let the chart fill available space */
+}
+@media (min-width: 768px){
+  .chart-card{ height: 460px; }
+}
+
+/* ===== (Optional) generic table style + mobile card mode */
+.table, table{
+  width:100%;
+  border-collapse:collapse;
+}
+.table th, .table td, table th, table td{
+  padding:.75rem;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+}
+.table th, table th{ color:var(--muted); font-weight:600 }
+
+@media (max-width: 640px){
+  .table--stackOnMobile thead{ display:none; }
+  .table--stackOnMobile tr{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:.5rem 1rem;
+    padding: var(--space-2);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    margin-block: .75rem;
+    background: var(--card);
+  }
+  .table--stackOnMobile td{
+    display:grid;
+    grid-template-columns: 9ch 1fr; /* label + value */
+    gap:.25rem .5rem;
+  }
+  .table--stackOnMobile td::before{
+    content: attr(data-label);
+    color: var(--muted);
+  }
+}
+
